@@ -6,13 +6,13 @@
 
 For this project, I worked with publicly available gene expression data to study lung adenocarcinoma.
 
-My main goal was to find out which genes show differences in expression between Stage I lung adenocarcinoma tumor tissue and nearby non-tumor lung tissue.
+My main goal was to identify genes that show differences in expression between Stage I lung adenocarcinoma tumor tissue and nearby non-tumor lung tissue.
 
 I used Python to process the data, perform statistical tests, compare the results, and create visualizations.
 
 ## Dataset Details
 
-I downloaded the dataset from the NCBI Gene Expression Omnibus (GEO).
+I downloaded the dataset from the National Center for Biotechnology Information (NCBI) Gene Expression Omnibus (GEO).
 
 - **GEO Accession:** GSE63459
 - **Organism:** Homo sapiens
@@ -20,7 +20,7 @@ I downloaded the dataset from the NCBI Gene Expression Omnibus (GEO).
 - **Expression probes analyzed:** 24,526
 - **Matched patient pairs:** 31
 
-Dataset link: [GSE63459 – NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63459)
+**Dataset link:** [GSE63459 – NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63459)
 
 ## Tools I Used
 
@@ -38,13 +38,13 @@ I followed these steps during the analysis:
 
 1. Downloaded the gene expression dataset from GEO.
 2. Loaded the expression data and sample information using Python.
-3. Identified tumor and adjacent non-tumor samples from the same patients.
-4. Matched the expression probes with gene annotations.
+3. Identified matched tumor and adjacent non-tumor samples from the same patients.
+4. Matched expression probes with gene annotations.
 5. Performed paired t-tests to identify differences in gene expression.
-6. Used the Wilcoxon signed-rank test to check the results using another statistical method.
-7. Applied Benjamini-Hochberg FDR correction to account for multiple testing.
+6. Used the Wilcoxon signed-rank test as an additional statistical analysis.
+7. Applied Benjamini-Hochberg False Discovery Rate (FDR) correction separately to both tests.
 8. Compared the significant results from both tests.
-9. Generated CSV files, a volcano plot, and a final report.
+9. Generated CSV files, a volcano plot, and a final analysis report.
 
 ## Results
 
@@ -65,17 +65,19 @@ Among the 7,087 probes that were significant in both tests:
 - These probes represented 6,289 unique annotated gene symbols.
 - No gene symbols were missing in this shared significant group.
 
-The results from both tests showed considerable agreement. This gave me an opportunity to check how consistent the findings were across two different statistical approaches.
+The results from both tests showed considerable agreement. This helped me understand how consistent the findings were across two different statistical approaches.
 
 **Note:** These numbers represent expression probes, not individual genes. Multiple probes can correspond to the same gene.
 
 ## Volcano Plot
 
-I also created a volcano plot to visualize the differential expression results from the paired t-test.
+I created a volcano plot to visualize the differential expression results from the paired t-test.
 
-![Volcano Plot](output/volcano_plot.png)
+The plot helps visualize the statistical significance and direction of expression differences between tumor and adjacent non-tumor tissue.
 
-## Project Files
+![Differential Expression Volcano Plot](./output/volcano_plot.png)
+
+## Project Structure
 
 Here is how I organized the project:
 
@@ -160,8 +162,10 @@ This project helped me understand how bioinformatics can be used to study differ
 
 It also gave me practical experience in Python programming, statistical analysis, biological data interpretation, and working with publicly available research datasets.
 
-**Data Source:** NCBI Gene Expression Omnibus (GEO) – GSE63459.
+## Data Source
 
-**Platform:** GPL6883.
+- **Database:** NCBI Gene Expression Omnibus (GEO)
+- **GEO Accession:** GSE63459
+- **Platform:** GPL6883
 
 **Developed as part of my bioinformatics learning and capstone work.**
