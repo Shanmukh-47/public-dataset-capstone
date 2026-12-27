@@ -1,280 +1,167 @@
+# Lung Adenocarcinoma Gene Expression Analysis
 
+### Bioinformatics Capstone Project
 
-\# Public Dataset Capstone: Lung Adenocarcinoma Gene Expression Analysis
+## About This Project
 
+For this project, I worked with publicly available gene expression data to study lung adenocarcinoma.
 
+My main goal was to find out which genes show differences in expression between Stage I lung adenocarcinoma tumor tissue and nearby non-tumor lung tissue.
 
-\## Project Overview
+I used Python to process the data, perform statistical tests, compare the results, and create visualizations.
 
+## Dataset Details
 
+I downloaded the dataset from the NCBI Gene Expression Omnibus (GEO).
 
-This project analyzes publicly available gene expression data from the NCBI Gene Expression Omnibus (GEO) dataset GSE63459.
+- **GEO Accession:** GSE63459
+- **Organism:** Homo sapiens
+- **Platform:** GPL6883
+- **Expression probes analyzed:** 24,526
+- **Matched patient pairs:** 31
 
+Dataset link: [GSE63459 – NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63459)
 
+## Tools I Used
 
-The objective is to identify gene-expression differences between Stage I lung adenocarcinoma tumor tissue and matched adjacent non-tumor lung tissue.
+- Python
+- Pandas – for handling and analyzing data
+- NumPy – for numerical operations
+- SciPy – for statistical testing
+- Statsmodels – for multiple-testing correction
+- Matplotlib – for creating plots
+- Git and GitHub – for version control and project sharing
 
+## What I Did
 
+I followed these steps during the analysis:
 
-\## Biological Question
+1. Downloaded the gene expression dataset from GEO.
+2. Loaded the expression data and sample information using Python.
+3. Identified tumor and adjacent non-tumor samples from the same patients.
+4. Matched the expression probes with gene annotations.
+5. Performed paired t-tests to identify differences in gene expression.
+6. Used the Wilcoxon signed-rank test to check the results using another statistical method.
+7. Applied Benjamini-Hochberg FDR correction to account for multiple testing.
+8. Compared the significant results from both tests.
+9. Generated CSV files, a volcano plot, and a final report.
 
+## Results
 
+After analyzing 24,526 expression probes, I obtained the following results:
 
-Which genes show different expression levels between Stage I lung adenocarcinoma tissue and adjacent non-tumor lung tissue?
-
-
-
-\## Dataset Information
-
-
-
-\- \*\*GEO Accession:\*\* GSE63459
-
-\- \*\*Organism:\*\* Homo sapiens
-
-\- \*\*Platform:\*\* GPL6883 – Illumina HumanRef-8 v3.0
-
-\- \*\*Expression probes:\*\* 24,526
-
-\- \*\*Tumor samples:\*\* 33
-
-\- \*\*Adjacent non-tumor samples:\*\* 32
-
-\- \*\*Matched patient pairs analyzed:\*\* 31
-
-
-
-Dataset: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63459
-
-
-
-\## Tools and Libraries
-
-
-
-\- Python
-
-\- pandas
-
-\- NumPy
-
-\- SciPy
-
-\- statsmodels
-
-\- Matplotlib
-
-
-
-\## Analysis Workflow
-
-
-
-1\. Load the GEO series matrix expression data.
-
-2\. Extract sample metadata and patient identifiers.
-
-3\. Identify matched tumor and adjacent non-tumor samples.
-
-4\. Match expression probes with platform gene annotations.
-
-5\. Perform paired t-tests for each expression probe.
-
-6\. Perform Wilcoxon signed-rank tests as a sensitivity analysis.
-
-7\. Apply Benjamini-Hochberg false discovery rate (FDR) correction separately to both statistical tests.
-
-8\. Compare significant results between the two methods.
-
-9\. Generate CSV result files, a volcano plot, and a final report.
-
-
-
-\## Main Results
-
-
-
-| Analysis | Significant probes (FDR < 0.05) |
-
+| Statistical Test | Significant Probes (FDR < 0.05) |
 |---|---:|
-
 | Paired t-test | 7,398 |
-
 | Wilcoxon signed-rank test | 7,501 |
-
 | Significant in both tests | 7,087 |
 
+### What I Found
 
+Among the 7,087 probes that were significant in both tests:
 
-Among the 7,087 probes significant in both tests:
+- 3,785 showed higher expression in tumor tissue.
+- 3,302 showed lower expression in tumor tissue.
+- These probes represented 6,289 unique annotated gene symbols.
+- No gene symbols were missing in this shared significant group.
 
+The results from both tests showed considerable agreement. This gave me an opportunity to check how consistent the findings were across two different statistical approaches.
 
+**Note:** These numbers represent expression probes, not individual genes. Multiple probes can correspond to the same gene.
 
-\- 3,785 showed higher expression in tumor tissue.
+## Volcano Plot
 
-\- 3,302 showed lower expression in tumor tissue.
+I also created a volcano plot to visualize the differential expression results from the paired t-test.
 
-\- These probes mapped to 6,289 unique annotated gene symbols.
+![Volcano Plot](output/volcano_plot.png)
 
+## Project Files
 
+Here is how I organized the project:
 
-The agreement between the two methods supports the robustness of many observed expression differences.
-
-
-
-These counts represent expression probes, not unique genes.
-
-
-
-\## Output Files
-
-
-
-The `output/` directory contains:
-
-
-
-\- `differential\_expression\_results.csv` – Complete paired statistical analysis.
-
-\- `significant\_probes\_FDR\_0.05.csv` – Paired t-test significant probes.
-
-\- `wilcoxon\_significant\_probes\_FDR\_0.05.csv` – Wilcoxon significant probes.
-
-\- `results\_significant\_in\_both\_tests.csv` – Probes significant in both methods.
-
-\- `matched\_patient\_pairs.csv` – Matched patient sample information.
-
-\- `volcano\_plot.png` – Volcano plot of paired t-test results.
-
-\- `final\_report.txt` – Summary of methods, results, and limitations.
-
-
-
-\## How to Run
-
-
-
-\### 1. Clone the repository
-
-
-
-```bash
-
-git clone https://github.com/YOUR\_USERNAME/YOUR\_REPOSITORY.git
-
-cd YOUR\_REPOSITORY
-
+```text
+public-dataset-capstone/
+│
+├── analyze_expression.py
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
+├── GSE63459_series_matrix.txt.gz
+├── GPL6883-11606.txt
+│
+└── output/
+    ├── differential_expression_results.csv
+    ├── final_report.txt
+    ├── matched_patient_pairs.csv
+    ├── results_significant_in_both_tests.csv
+    ├── significant_probes_FDR_0.05.csv
+    ├── wilcoxon_significant_probes_FDR_0.05.csv
+    └── volcano_plot.png
 ```
 
+## How to Run This Project
 
+If you want to run this project on your computer, follow these steps.
 
-Replace the repository URL with your actual GitHub repository URL.
-
-
-
-\### 2. Install dependencies
-
-
+### Step 1: Clone the repository
 
 ```bash
-
-python -m pip install pandas numpy scipy statsmodels matplotlib
-
+git clone https://github.com/Shanmukh-47/public-dataset-capstone.git
+cd public-dataset-capstone
 ```
 
-
-
-\### 3. Run the analysis
-
-
-
-Ensure these two input files are present in the project root:
-
-
-
-\- `GSE63459\_series\_matrix.txt.gz`
-
-\- `GPL6883-11606.txt`
-
-
-
-Then execute:
-
-
+### Step 2: Install the required libraries
 
 ```bash
-
-python analyze\_expression.py
-
+python -m pip install -r requirements.txt
 ```
 
+### Step 3: Run the Python script
 
+Make sure the GEO expression dataset and platform annotation file are present in the project folder.
 
-The generated files will be saved in the `output/` directory.
+```bash
+python analyze_expression.py
+```
 
+The analysis results will be generated inside the `output` folder.
 
+## Limitations
 
-\## Scientific Interpretation
+While working on this project, I also considered some limitations:
 
+1. The study uses observational data, so the results cannot establish cause and effect.
+2. Adjacent non-tumor tissue may not be the same as completely healthy lung tissue.
+3. Differences in cell types within tissue samples can affect gene expression measurements.
+4. The analysis was performed using 31 matched patient pairs.
+5. Multiple probes can represent the same gene.
+6. Paired t-tests assume approximately normally distributed paired differences.
+7. The Wilcoxon test has different assumptions and evaluates a different statistical feature.
+8. Further biological experiments are needed to validate important findings.
 
+## What I Learned
 
-The analysis identified thousands of expression probes with statistically significant differences between tumor and adjacent non-tumor lung tissue.
+Through this project, I got practical experience working with a real public gene expression dataset.
 
+I learned how to:
 
+- Work with biological datasets using Python.
+- Understand and match patient sample information.
+- Perform paired statistical tests.
+- Apply FDR correction.
+- Compare results from different statistical methods.
+- Create visualizations and interpret gene expression results.
+- Organize and publish a bioinformatics project using GitHub.
 
-Many findings remained significant under both paired t-tests and Wilcoxon signed-rank tests. This provides a useful sensitivity check rather than proof that every result is biologically important.
+## Conclusion
 
+This project helped me understand how bioinformatics can be used to study differences in gene expression between cancer and adjacent non-tumor tissues.
 
+It also gave me practical experience in Python programming, statistical analysis, biological data interpretation, and working with publicly available research datasets.
 
-Expression differences are reported in the units of the supplied processed expression data. They should not be interpreted directly as fold changes.
+**Data Source:** NCBI Gene Expression Omnibus (GEO) – GSE63459.
 
+**Platform:** GPL6883.
 
-
-\## Limitations
-
-
-
-1\. The study is observational and cannot establish causation.
-
-2\. Adjacent non-tumor tissue is not necessarily equivalent to healthy lung tissue.
-
-3\. Bulk tissue expression can be influenced by cell-type composition and tumor purity.
-
-4\. The analysis includes 31 matched patient pairs.
-
-5\. Multiple probes can map to the same gene.
-
-6\. Paired t-tests assume approximately normal paired differences.
-
-7\. The Wilcoxon test has its own assumptions and tests a different statistical feature.
-
-8\. Statistical significance does not automatically indicate clinical significance.
-
-
-
-\## Conclusion
-
-
-
-This project demonstrates a reproducible bioinformatics workflow for analyzing public gene-expression data, identifying differential expression, correcting for multiple testing, and comparing complementary statistical methods.
-
-
-
-The findings provide a starting point for further biological investigation of Stage I lung adenocarcinoma.
-
-
-
-\## Data Source and Acknowledgment
-
-
-
-All expression data and platform annotations were obtained from the NCBI Gene Expression Omnibus (GEO).
-
-
-
-Dataset: GSE63459  
-
-Platform: GPL6883
-
-
-
+**Developed as part of my bioinformatics learning and capstone work.**
