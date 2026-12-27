@@ -1,0 +1,60 @@
+PUBLIC DATASET BIOINFORMATICS CAPSTONE
+============================================================
+
+Dataset: GSE63459
+Organism: Homo sapiens
+Platform: GPL6883
+
+BIOLOGICAL QUESTION
+Which genes show different expression levels between Stage I lung adenocarcinoma tissue and adjacent non-tumor lung tissue?
+
+DATA AND METHODS
+Expression values were obtained from the GEO series matrix. GEO sample metadata identifies Genome Studio v2010.3 as the processing software. The expression values are described as RSN-normalized. No additional normalization or log transformation was applied.
+
+Thirty-one matched patient pairs were analyzed. Paired t-tests were used as the primary analysis. The Wilcoxon signed-rank test was used as a sensitivity analysis. Benjamini-Hochberg FDR correction was applied separately to each test.
+
+RESULT SUMMARY
+Matched patient pairs: 31
+Probes tested: 24526
+Paired t-test significant probes: 7398
+Higher in tumor: 4000
+Lower in tumor: 3398
+Wilcoxon significant probes: 7501
+Significant in both tests: 7087
+
+TOP 10 PAIRED T-TEST RESULTS
+------------------------------------------------------------
+    probe_id gene_symbol  mean_difference_tumor_minus_normal  adjusted_p_value  wilcoxon_adjusted_p_value
+ILMN_1751904       EDNRB                           -1.595161      1.653574e-14               2.113227e-05
+ILMN_1760990      SH3GL3                           -1.106968      3.731964e-14               1.857042e-07
+ILMN_1660890       ACADL                           -1.172742      1.498868e-12               2.307209e-05
+ILMN_2341254     STARD13                           -1.038774      1.498868e-12               1.857042e-07
+ILMN_2257015        AGER                           -2.978645      1.498868e-12               2.217633e-07
+ILMN_1735438       GPM6B                           -1.104903      2.822432e-12               1.857042e-07
+ILMN_1751099      CCDC48                           -0.819871      3.260037e-12               1.857042e-07
+ILMN_1714228      SPTBN1                           -1.170000      3.781716e-12               2.217633e-07
+ILMN_2066151         TEK                           -1.908355      7.970196e-12               2.217633e-07
+ILMN_1695157         CA4                           -2.528516      7.970196e-12               2.217633e-07
+
+TOP 10 RESULTS SIGNIFICANT IN BOTH TESTS
+------------------------------------------------------------
+    probe_id gene_symbol  mean_difference_tumor_minus_normal  adjusted_p_value  wilcoxon_adjusted_p_value
+ILMN_1751904       EDNRB                           -1.595161      1.653574e-14               2.113227e-05
+ILMN_1760990      SH3GL3                           -1.106968      3.731964e-14               1.857042e-07
+ILMN_1660890       ACADL                           -1.172742      1.498868e-12               2.307209e-05
+ILMN_2341254     STARD13                           -1.038774      1.498868e-12               1.857042e-07
+ILMN_2257015        AGER                           -2.978645      1.498868e-12               2.217633e-07
+ILMN_1735438       GPM6B                           -1.104903      2.822432e-12               1.857042e-07
+ILMN_1751099      CCDC48                           -0.819871      3.260037e-12               1.857042e-07
+ILMN_1714228      SPTBN1                           -1.170000      3.781716e-12               2.217633e-07
+ILMN_2066151         TEK                           -1.908355      7.970196e-12               2.217633e-07
+ILMN_1695157         CA4                           -2.528516      7.970196e-12               2.217633e-07
+
+LIMITATIONS
+1. This is an observational microarray dataset.
+2. Adjacent non-tumor tissue is not equivalent to healthy lung tissue from unrelated individuals.
+3. Bulk tissue expression can be affected by cell-type composition and tumor purity.
+4. The analysis includes 31 matched patient pairs.
+5. Multiple probes can map to the same gene.
+6. Statistical associations do not establish causation or clinical usefulness.
+7. Paired t-tests assume approximately normal paired differences. The Wilcoxon test provides a complementary sensitivity analysis, but also has assumptions and does not remove all limitations.
